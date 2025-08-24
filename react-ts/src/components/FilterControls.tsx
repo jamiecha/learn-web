@@ -97,8 +97,8 @@ const FilterControls: React.FC<FilterControlsProps> = ({
             id="type-filter"
             value={filters.type}
             onChange={handleTypeChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm 
-                     focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-xs 
+                     focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
                      bg-white text-gray-900"
           >
             <option value="all">전체</option>
@@ -119,8 +119,8 @@ const FilterControls: React.FC<FilterControlsProps> = ({
             id="category-filter"
             value={filters.category}
             onChange={handleCategoryChange}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm 
-                     focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
+            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-xs 
+                     focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
                      bg-white text-gray-900"
           >
             <option value="all">전체</option>
@@ -139,7 +139,7 @@ const FilterControls: React.FC<FilterControlsProps> = ({
           <button
             onClick={() => onFiltersChange({ type: 'all', category: 'all' })}
             className="px-4 py-2 text-sm text-gray-600 bg-white border border-gray-300 
-                     rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 
+                     rounded-md hover:bg-gray-50 focus:outline-hidden focus:ring-2 
                      focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
           >
             🔄 필터 초기화

@@ -205,7 +205,7 @@ const App: React.FC = () => {
       <div className="container mx-auto px-5 py-5 max-w-4xl">
         
         {/* === 헤더 영역 === */}
-        <header className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-8 rounded-xl text-center mb-8 shadow-md">
+        <header className="bg-linear-to-br from-indigo-500 to-purple-600 text-white p-8 rounded-xl text-center mb-8 shadow-md">
           {/* 앱 제목 */}
           <h1 className="text-3xl font-bold mb-4">💰 내 가계부 (TypeScript)</h1>
           {/* 앱 설명 */}
@@ -220,7 +220,7 @@ const App: React.FC = () => {
         <main className="mb-8">
           
           {/* 거래 추가 섹션 - 사용자 입력 양식 */}
-          <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
+          <section className="bg-white rounded-xl p-8 shadow-xs mb-8">
             <h3 className="text-xl font-medium mb-6 text-gray-800 border-b-2 border-indigo-500 pb-2">
               거래 추가
             </h3>
@@ -229,7 +229,7 @@ const App: React.FC = () => {
           </section>
 
           {/* 거래 내역 섹션 - 저장된 거래 목록 표시 */}
-          <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
+          <section className="bg-white rounded-xl p-8 shadow-xs mb-8">
             <h3 className="text-xl font-medium mb-6 text-gray-800 border-b-2 border-indigo-500 pb-2">
               거래 내역
             </h3>
@@ -249,7 +249,7 @@ const App: React.FC = () => {
           </section>
 
           {/* TypeScript 교육용 정보 섹션 */}
-          <section className="bg-white rounded-xl p-6 shadow-sm border-l-4 border-blue-500">
+          <section className="bg-white rounded-xl p-6 shadow-xs border-l-4 border-blue-500">
             <h4 className="text-lg font-medium text-gray-800 mb-3 flex items-center gap-2">
               🔧 TypeScript 프로젝트 특징
             </h4>

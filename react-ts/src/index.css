@@ -5,9 +5,27 @@
 
 /* === Tailwind CSS 기본 레이어 === */
 /* Tailwind의 기본 스타일, 컴포넌트, 유틸리티 클래스를 import */
-@tailwind base;      /* 브라우저 기본 스타일 리셋 및 기본 요소 스타일 */
-@tailwind components; /* 재사용 가능한 컴포넌트 클래스 */
-@tailwind utilities;  /* 유틸리티 클래스 (spacing, colors, typography 등) */
+@import 'tailwindcss';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+/* 브라우저 기본 스타일 리셋 및 기본 요소 스타일 */ /* 재사용 가능한 컴포넌트 클래스 */  /* 유틸리티 클래스 (spacing, colors, typography 등) */
 
 /* === 커스텀 애니메이션 === */
 /* 메시지나 모달 등이 부드럽게 나타나는 효과를 위한 fadeIn 애니메이션 */

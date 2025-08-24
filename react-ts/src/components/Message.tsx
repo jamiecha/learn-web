@@ -73,7 +73,7 @@ const Message: React.FC<MessageProps> = ({ text, type, onClose }) => {
         {/* 닫기 버튼 */}
         <button
           onClick={onClose}
-          className="ml-4 text-xl hover:opacity-70 focus:outline-none focus:opacity-70 
+          className="ml-4 text-xl hover:opacity-70 focus:outline-hidden focus:opacity-70 
                    transition-opacity"
           aria-label="메시지 닫기"
         >

@@ -63,7 +63,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
     const categoryIcon = CATEGORY_ICONS[category];
 
     return (
-      <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm 
+      <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-xs 
                     hover:shadow-md transition-shadow">
         {/* 카드 헤더: 카테고리 아이콘과 설명 */}
         <div className="flex items-start justify-between mb-3">
@@ -86,7 +86,7 @@ const TransactionList: React.FC<TransactionListProps> = ({
           <button
             onClick={() => handleDelete(id, description)}
             className="text-gray-400 hover:text-red-500 focus:text-red-500 
-                     p-1 rounded transition-colors focus:outline-none"
+                     p-1 rounded transition-colors focus:outline-hidden"
             aria-label={`${description} 거래 삭제`}
           >
             <svg 
