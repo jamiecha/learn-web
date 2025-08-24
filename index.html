@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- DOCTYPE: HTML5 문서임을 선언. 브라우저에게 최신 HTML 표준을 사용하라고 알려줌 -->
+
+<html lang="ko">
+<!-- html 태그: 문서의 루트 요소. lang 속성으로 주 언어를 한국어로 지정 -->
+<head>
+    <!-- head: 문서의 메타데이터를 담는 영역. 화면에는 보이지 않지만 중요한 정보들 -->
+    
+    <meta charset="UTF-8">
+    <!-- 문자 인코딩을 UTF-8로 설정. 한글과 이모지 등 다양한 문자 지원 -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 반응형 웹을 위한 뷰포트 설정. 모바일에서 올바른 크기로 표시되도록 함 -->
+    
+    <title>내 가계부</title>
+    <!-- 브라우저 탭에 표시될 제목 -->
+    
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- 외부 CSS 파일 연결. rel="stylesheet"는 이 파일이 스타일시트임을 명시 -->
+</head>
+
+<body>
+    <!-- body: 실제 화면에 보이는 모든 내용을 담는 영역 -->
+    
+    <div class="container">
+        <!-- div: 블록 레벨 컨테이너. class로 CSS 스타일링을 위한 식별자 지정 -->
+        
+        <header>
+            <!-- header: 페이지나 섹션의 헤더를 나타내는 시맨틱 태그 -->
+            <h1>💰 내 가계부</h1>
+            <!-- h1: 가장 중요한 제목. SEO와 접근성에 중요함 -->
+            
+            <div class="balance">
+                <h2>현재 잔액: <span id="balance">0</span>원</h2>
+                <!-- span: 인라인 요소. JavaScript에서 내용을 동적으로 변경하기 위해 id 부여 -->
+            </div>
+        </header>
+
+        <main>
+            <!-- main: 문서의 주요 내용을 담는 시맨틱 태그. 페이지당 하나만 사용 -->
+            
+            <!-- HTML 주석: 코드를 설명하거나 섹션을 구분할 때 사용 -->
+            <section class="input-section">
+                <!-- section: 관련된 내용을 그룹화하는 시맨틱 태그 -->
+                <h3>거래 추가</h3>
+                <!-- h3: 3단계 제목. 계층구조를 나타냄 (h1 > h2 > h3 > ...) -->
+                
+                <form id="transaction-form">
+                    <!-- form: 사용자 입력을 받는 폼 요소. id로 JavaScript에서 참조 -->
+                    
+                    <div class="form-group">
+                        <!-- form-group: 폼 요소들을 논리적으로 그룹화하는 컨테이너 -->
+                        <label for="description">내용</label>
+                        <!-- label: 입력 필드의 레이블. for 속성으로 연결된 input과 연관성 표시 -->
+                        <input type="text" id="description" placeholder="예: 점심식사, 월급" required>
+                        <!-- input: 사용자 입력을 받는 요소
+                             - type="text": 텍스트 입력 필드
+                             - id: JavaScript와 label에서 참조하기 위한 고유 식별자
+                             - placeholder: 입력 힌트 텍스트
+                             - required: 필수 입력 필드 (HTML5 유효성 검사) -->
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">금액</label>
+                        <input type="number" id="amount" placeholder="금액을 입력하세요" required>
+                        <!-- type="number": 숫자만 입력 가능한 필드. 모바일에서 숫자 키패드 표시 -->
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="type">구분</label>
+                        <select id="type" required>
+                            <!-- select: 드롭다운 선택 메뉴 -->
+                            <option value="">선택하세요</option>
+                            <!-- option: select의 선택 항목
+                                 - value="": 빈 값으로 설정하여 기본 선택 방지 -->
+                            <option value="income">수입</option>
+                            <option value="expense">지출</option>
+                            <!-- value 속성: JavaScript에서 사용할 실제 값 -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">카테고리</label>
+                        <select id="category" required>
+                            <option value="">선택하세요</option>
+                            
+                            <!-- 수입 카테고리 -->
+                            <option value="salary" data-type="income">월급</option>
+                            <!-- data-type: 사용자 정의 속성. JavaScript에서 카테고리 필터링에 사용
+                                 HTML5에서 data-* 형식으로 커스텀 데이터 저장 가능 -->
+                            <option value="bonus" data-type="income">보너스</option>
+                            <option value="other-income" data-type="income">기타수입</option>
+                            
+                            <!-- 지출 카테고리 -->
+                            <option value="food" data-type="expense">식비</option>
+                            <option value="transport" data-type="expense">교통비</option>
+                            <option value="shopping" data-type="expense">쇼핑</option>
+                            <option value="entertainment" data-type="expense">유흥/오락</option>
+                            <option value="utilities" data-type="expense">공과금</option>
+                            <option value="other-expense" data-type="expense">기타지출</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">날짜</label>
+                        <input type="date" id="date" required>
+                        <!-- type="date": 날짜 선택기. 브라우저가 자동으로 달력 UI 제공 -->
+                    </div>
+                    
+                    <button type="submit">추가하기</button>
+                    <!-- button type="submit": 폼 제출 버튼. 클릭 시 form의 submit 이벤트 발생 -->
+                </form>
+            </section>
+
+            <section class="history-section">
+                <h3>거래 내역</h3>
+                <div class="filter-controls">
+                    <!-- 필터링 컨트롤들을 담는 컨테이너 -->
+                    <select id="filter-type">
+                        <option value="all">전체</option>
+                        <option value="income">수입만</option>
+                        <option value="expense">지출만</option>
+                    </select>
+                    <select id="filter-category">
+                        <option value="all">모든 카테고리</option>
+                        <!-- JavaScript에서 동적으로 카테고리 옵션들이 추가됩니다 -->
+                    </select>
+                </div>
+                
+                <div class="transaction-list" id="transaction-list">
+                    <!-- JavaScript에서 거래 내역을 동적으로 생성하여 삽입할 컨테이너 -->
+                    <div class="empty-state">
+                        <!-- 데이터가 없을 때 표시할 기본 상태 -->
+                        <p>아직 거래 내역이 없습니다.</p>
+                        <!-- p: 문단(paragraph) 태그 -->
+                        <p>위 폼을 사용해서 첫 거래를 추가해보세요!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="scripts/app.js"></script>
+    <!-- JavaScript 파일 연결. body 끝부분에 배치하여 DOM 로딩 후 스크립트 실행 보장 -->
+</body>
+</html>
