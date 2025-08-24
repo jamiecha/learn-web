@@ -28,7 +28,7 @@ function Message({ text, type, onClose }) {
         <span className="text-sm font-medium">{text}</span>
         <button
           onClick={onClose}
-          className="ml-3 text-white hover:text-gray-200 focus:outline-none"
+          className="ml-3 text-white hover:text-gray-200 focus:outline-hidden"
         >
           ✕
         </button>

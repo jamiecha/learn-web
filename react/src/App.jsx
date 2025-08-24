@@ -132,9 +132,9 @@ function App() {
         */}
         
         {/* 헤더 섹션 */}
-        <header className="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-8 rounded-xl text-center mb-8 shadow-md">
+        <header className="bg-linear-to-br from-indigo-500 to-purple-600 text-white p-8 rounded-xl text-center mb-8 shadow-md">
           {/* 
-            - bg-gradient-to-br: 우하단으로 그라데이션
+            - bg-linear-to-br: 우하단으로 그라데이션
             - from-indigo-500 to-purple-600: 인디고에서 보라색으로
             - text-white: 흰색 텍스트
             - p-8: 전체 패딩 32px
@@ -151,12 +151,12 @@ function App() {
         {/* 메인 콘텐츠 영역 */}
         <main className="mb-8">
           {/* 거래 추가 섹션 */}
-          <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
+          <section className="bg-white rounded-xl p-8 shadow-xs mb-8">
             {/* 
               - bg-white: 흰색 배경
               - rounded-xl: 모서리 둥글게
               - p-8: 전체 패딩 32px
-              - shadow-sm: 작은 그림자
+              - shadow-xs: 작은 그림자
               - mb-8: 아래 마진 32px
             */}
             <h3 className="text-xl font-medium mb-6 text-gray-800 border-b-2 border-indigo-500 pb-2">거래 추가</h3>
@@ -165,7 +165,7 @@ function App() {
           </section>
 
           {/* 거래 내역 섹션 */}
-          <section className="bg-white rounded-xl p-8 shadow-sm mb-8">
+          <section className="bg-white rounded-xl p-8 shadow-xs mb-8">
             <h3 className="text-xl font-medium mb-6 text-gray-800 border-b-2 border-indigo-500 pb-2">거래 내역</h3>
             {/* 필터 컨트롤 컴포넌트 */}
             <FilterControls 

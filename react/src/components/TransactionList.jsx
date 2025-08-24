@@ -51,7 +51,7 @@ function TransactionList({ transactions, onDeleteTransaction }) {
             </span>
             <button
               onClick={() => onDeleteTransaction(transaction.id)}
-              className="bg-red-500 text-white px-2 py-1 rounded text-sm hover:bg-red-600 focus:outline-none transition-colors"
+              className="bg-red-500 text-white px-2 py-1 rounded-sm text-sm hover:bg-red-600 focus:outline-hidden transition-colors"
             >
               삭제
             </button>

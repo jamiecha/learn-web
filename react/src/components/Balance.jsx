@@ -11,14 +11,14 @@ function Balance({ balance }) {
 
   return (
     // 반투명한 흰색 배경의 카드 형태로 잔액 표시
-    <div className="bg-white bg-opacity-10 rounded-lg p-4 backdrop-blur-sm">
+    <div className="bg-white bg-opacity-10 rounded-lg p-4 backdrop-blur-xs">
       {/* 
         Tailwind CSS 클래스 설명:
         - bg-white: 흰색 배경
         - bg-opacity-10: 배경 투명도 10% (매우 투명)
         - rounded-lg: 모서리 둥글게
         - p-4: 전체 패딩 16px
-        - backdrop-blur-sm: 배경 블러 효과
+        - backdrop-blur-xs: 배경 블러 효과
       */}
       <h2 className="text-lg font-medium mb-2">
         현재 잔액: 

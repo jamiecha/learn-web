@@ -86,7 +86,7 @@ function TransactionForm({ onAddTransaction }) {
             value={formData.description}
             onChange={handleChange}
             placeholder="예: 점심식사, 월급"
-            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-none focus:border-indigo-500 transition-colors text-base"
+            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-hidden focus:border-indigo-500 transition-colors text-base"
             required
           />
         </div>
@@ -99,7 +99,7 @@ function TransactionForm({ onAddTransaction }) {
             value={formData.amount}
             onChange={handleChange}
             placeholder="금액을 입력하세요"
-            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-none focus:border-indigo-500 transition-colors text-base"
+            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-hidden focus:border-indigo-500 transition-colors text-base"
             required
           />
         </div>
@@ -110,7 +110,7 @@ function TransactionForm({ onAddTransaction }) {
             name="type"
             value={formData.type}
             onChange={handleChange}
-            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-none focus:border-indigo-500 transition-colors text-base"
+            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-hidden focus:border-indigo-500 transition-colors text-base"
             required
           >
             <option value="">선택하세요</option>
@@ -125,7 +125,7 @@ function TransactionForm({ onAddTransaction }) {
             name="category"
             value={formData.category}
             onChange={handleChange}
-            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-none focus:border-indigo-500 transition-colors text-base"
+            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-hidden focus:border-indigo-500 transition-colors text-base"
             required
           >
             <option value="">선택하세요</option>
@@ -144,7 +144,7 @@ function TransactionForm({ onAddTransaction }) {
             name="date"
             value={formData.date}
             onChange={handleChange}
-            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-none focus:border-indigo-500 transition-colors text-base"
+            className="w-full px-3 py-3 border-2 border-gray-300 rounded-md focus:outline-hidden focus:border-indigo-500 transition-colors text-base"
             required
           />
         </div>
@@ -152,7 +152,7 @@ function TransactionForm({ onAddTransaction }) {
       
       <button
         type="submit"
-        className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 px-8 rounded-md hover:-translate-y-0.5 hover:shadow-lg focus:outline-none transition-all duration-200 text-base font-medium"
+        className="w-full bg-linear-to-r from-indigo-500 to-purple-600 text-white py-3 px-8 rounded-md hover:-translate-y-0.5 hover:shadow-lg focus:outline-hidden transition-all duration-200 text-base font-medium"
       >
         추가하기
       </button>

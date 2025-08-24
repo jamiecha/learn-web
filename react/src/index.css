@@ -1,10 +1,26 @@
 /* Tailwind CSS 디렉티브들 - PostCSS가 이것들을 실제 CSS 클래스들로 변환합니다 */
 
 /* @tailwind base - Tailwind의 기본 스타일 리셋과 기본 요소 스타일들 */
-@tailwind base;
+@import 'tailwindcss';
 
 /* @tailwind components - 재사용 가능한 컴포넌트 클래스들 */
-@tailwind components;
 
 /* @tailwind utilities - 유틸리티 클래스들 (bg-blue-500, text-white 등) */
-@tailwind utilities;
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
